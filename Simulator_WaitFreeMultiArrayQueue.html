@@ -180,7 +180,7 @@ div.trail {
   function draw_element(rix, ix) {
     // low part
     // background
-    if (rings[rix][ix].lowFullEmpty  && (false == rings[rix][ix].lowFullEmptyFinished)) {
+    if (rings[rix][ix].lowFullOrEmpty  && (false == rings[rix][ix].lowFullOrEmptyFinished)) {
       ctx.fillStyle = "#98FB98"  // full/empty linearized && not yet finished: green
     } else if (rings[rix][ix].lowEnqueue) {
       ctx.fillStyle = "#C0C0C0"  // regular enqueue linearized: full
@@ -451,22 +451,22 @@ div.trail {
     ps[ownTid].cycles ++
     assert(10600, ps[ownTid].cycles <= 8)
     assert(10610, ("undefined" !== typeof rings[ps[ownTid].effectiveRix]) && (ps[ownTid].effectiveIx < rings[ps[ownTid].effectiveRix].length))
-    ps[ownTid].elementLowPhase             = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowPhase
-    ps[ownTid].elementLowEnqueue           = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowEnqueue
-    ps[ownTid].elementLowFullEmpty         = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullEmpty
-    ps[ownTid].elementLowFullEmptyFinished = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullEmptyFinished
-    ps[ownTid].elementLowRound             = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowRound
-    ps[ownTid].elementLowDirty             = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowDirty
-    ps[ownTid].elementLowTid               = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowTid
+    ps[ownTid].elementLowPhase               = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowPhase
+    ps[ownTid].elementLowEnqueue             = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowEnqueue
+    ps[ownTid].elementLowFullOrEmpty         = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullOrEmpty
+    ps[ownTid].elementLowFullOrEmptyFinished = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullOrEmptyFinished
+    ps[ownTid].elementLowRound               = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowRound
+    ps[ownTid].elementLowDirty               = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowDirty
+    ps[ownTid].elementLowTid                 = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowTid
     assert(10620, (ps[ownTid].effectiveRound <= (1 + ps[ownTid].elementLowRound)) || (false == ps[ownTid].elementLowDirty))
-    if (ps[ownTid].elementLowFullEmpty && (false == ps[ownTid].elementLowFullEmptyFinished)) {
+    if (ps[ownTid].elementLowFullOrEmpty && (false == ps[ownTid].elementLowFullOrEmptyFinished)) {
       if (ps[ownTid].statePhase != ps[ownTid].elementLowPhase) ps[ownTid].nextStep = "help_full_empty_re_read_state"
       else ps[ownTid].nextStep = "help_full_empty_cas_state"
       return
     }
     if ((ps[ownTid].effectiveRound != (1 + ps[ownTid].elementLowRound)) && ps[ownTid].elementLowDirty) {
       if ((ps[ownTid].effectiveRound == writerPositionRound) && (ps[ownTid].effectiveRix == writerPositionRix) && (ps[ownTid].effectiveIx == writerPositionIx)) {
-        assert(10630, false == ps[ownTid].elementLowFullEmpty)
+        assert(10630, false == ps[ownTid].elementLowFullOrEmpty)
         assert(10640, (ps[ownTid].effectiveRound != (1 + readerPositionRound)) || (ps[ownTid].effectiveRix != readerPositionRix) || (ps[ownTid].effectiveIx != readerPositionIx))
       }
       if (ps[ownTid].effectiveRound != ps[ownTid].elementLowRound) {
@@ -533,22 +533,22 @@ div.trail {
     ps[ownTid].cycles ++
     assert(10900, ps[ownTid].cycles <= 8)
     assert(10910, ("undefined" !== typeof rings[ps[ownTid].effectiveRix]) && (ps[ownTid].effectiveIx < rings[ps[ownTid].effectiveRix].length))
-    ps[ownTid].elementLowPhase             = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowPhase
-    ps[ownTid].elementLowEnqueue           = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowEnqueue
-    ps[ownTid].elementLowFullEmpty         = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullEmpty
-    ps[ownTid].elementLowFullEmptyFinished = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullEmptyFinished
-    ps[ownTid].elementLowRound             = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowRound
-    ps[ownTid].elementLowDirty             = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowDirty
-    ps[ownTid].elementLowTid               = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowTid
+    ps[ownTid].elementLowPhase               = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowPhase
+    ps[ownTid].elementLowEnqueue             = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowEnqueue
+    ps[ownTid].elementLowFullOrEmpty         = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullOrEmpty
+    ps[ownTid].elementLowFullOrEmptyFinished = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullOrEmptyFinished
+    ps[ownTid].elementLowRound               = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowRound
+    ps[ownTid].elementLowDirty               = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowDirty
+    ps[ownTid].elementLowTid                 = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowTid
     assert(10920, (ps[ownTid].effectiveRound <= (1 + ps[ownTid].elementLowRound)) || (false == ps[ownTid].elementLowDirty))
-    if (ps[ownTid].elementLowFullEmpty && (false == ps[ownTid].elementLowFullEmptyFinished)) {
+    if (ps[ownTid].elementLowFullOrEmpty && (false == ps[ownTid].elementLowFullOrEmptyFinished)) {
       if (ps[ownTid].statePhase != ps[ownTid].elementLowPhase) ps[ownTid].nextStep = "help_full_empty_re_read_state"
       else ps[ownTid].nextStep = "help_full_empty_cas_state"
       return
     }
     if (((ps[ownTid].effectiveRound != ps[ownTid].elementLowRound) || (false == ps[ownTid].elementLowEnqueue)) && (ps[ownTid].effectiveRound != (1 + ps[ownTid].elementLowRound)) && ps[ownTid].elementLowDirty) {
       if ((ps[ownTid].effectiveRound == readerPositionRound) && (ps[ownTid].effectiveRix == readerPositionRix) && (ps[ownTid].effectiveIx == readerPositionIx)) {
-        assert(10930, false == ps[ownTid].elementLowFullEmpty)
+        assert(10930, false == ps[ownTid].elementLowFullOrEmpty)
         assert(10940, (ps[ownTid].effectiveRound != writerPositionRound) || (ps[ownTid].effectiveRix != writerPositionRix) || (ps[ownTid].effectiveIx != writerPositionIx))
       }
       if (ps[ownTid].effectiveRound != ps[ownTid].elementLowRound) {
@@ -605,13 +605,13 @@ div.trail {
   }
 
   atomicSteps["cas_element_low"] = function (ownTid) {
-    if ((ps[ownTid].elementLowPhase             == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowPhase)
-     && (ps[ownTid].elementLowEnqueue           == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowEnqueue)
-     && (ps[ownTid].elementLowFullEmpty         == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullEmpty)
-     && (ps[ownTid].elementLowFullEmptyFinished == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullEmptyFinished)
-     && (ps[ownTid].elementLowRound             == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowRound)
-     && (ps[ownTid].elementLowDirty             == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowDirty)
-     && (ps[ownTid].elementLowTid               == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowTid)) {
+    if ((ps[ownTid].elementLowPhase               == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowPhase)
+     && (ps[ownTid].elementLowEnqueue             == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowEnqueue)
+     && (ps[ownTid].elementLowFullOrEmpty         == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullOrEmpty)
+     && (ps[ownTid].elementLowFullOrEmptyFinished == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullOrEmptyFinished)
+     && (ps[ownTid].elementLowRound               == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowRound)
+     && (ps[ownTid].elementLowDirty               == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowDirty)
+     && (ps[ownTid].elementLowTid                 == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowTid)) {
       casSucceededMessage = "Element (low) CAS succeeded"
       if (ps[ownTid].isNowFullOrEmpty) {
         if (ps[ownTid].stateEnqueue) linearizationPointMessage = "Linearization Point Queue full for phase " + ps[ownTid].statePhase
@@ -625,23 +625,23 @@ div.trail {
         assert(11100, ps[ownTid].stateEnqueue == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowEnqueue)
         assert(11110, (ps[ownTid].effectiveRound == (1 + ps[ownTid].elementLowRound)) || (false == ps[ownTid].elementLowDirty))
       }
-      rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowPhase             = ps[ownTid].statePhase
-      rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowEnqueue           = ps[ownTid].stateEnqueue
-      rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullEmpty         = ps[ownTid].isNowFullOrEmpty
-      rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullEmptyFinished = false
-      rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowRound             = (ps[ownTid].isNowFullOrEmpty ? ps[ownTid].elementLowRound : ps[ownTid].effectiveRound)
-      rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowDirty             = (ps[ownTid].isNowFullOrEmpty ? ps[ownTid].elementLowDirty : true)
-      rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowTid               = ps[ownTid].helpLinearizeTid
+      rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowPhase               = ps[ownTid].statePhase
+      rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowEnqueue             = ps[ownTid].stateEnqueue
+      rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullOrEmpty         = ps[ownTid].isNowFullOrEmpty
+      rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullOrEmptyFinished = false
+      rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowRound               = (ps[ownTid].isNowFullOrEmpty ? ps[ownTid].elementLowRound : ps[ownTid].effectiveRound)
+      rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowDirty               = (ps[ownTid].isNowFullOrEmpty ? ps[ownTid].elementLowDirty : true)
+      rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowTid                 = ps[ownTid].helpLinearizeTid
       //---
       draw_element(ps[ownTid].effectiveRix, ps[ownTid].effectiveIx)
       //---
-      ps[ownTid].elementLowPhase             = ps[ownTid].statePhase
-      ps[ownTid].elementLowEnqueue           = ps[ownTid].stateEnqueue
-      ps[ownTid].elementLowFullEmpty         = ps[ownTid].isNowFullOrEmpty
-      ps[ownTid].elementLowFullEmptyFinished = false
-      ps[ownTid].elementLowRound             = (ps[ownTid].isNowFullOrEmpty ? ps[ownTid].elementLowRound : ps[ownTid].effectiveRound)
-      ps[ownTid].elementLowDirty             = (ps[ownTid].isNowFullOrEmpty ? ps[ownTid].elementLowDirty : true)
-      ps[ownTid].elementLowTid               = ps[ownTid].helpLinearizeTid
+      ps[ownTid].elementLowPhase               = ps[ownTid].statePhase
+      ps[ownTid].elementLowEnqueue             = ps[ownTid].stateEnqueue
+      ps[ownTid].elementLowFullOrEmpty         = ps[ownTid].isNowFullOrEmpty
+      ps[ownTid].elementLowFullOrEmptyFinished = false
+      ps[ownTid].elementLowRound               = (ps[ownTid].isNowFullOrEmpty ? ps[ownTid].elementLowRound : ps[ownTid].effectiveRound)
+      ps[ownTid].elementLowDirty               = (ps[ownTid].isNowFullOrEmpty ? ps[ownTid].elementLowDirty : true)
+      ps[ownTid].elementLowTid                 = ps[ownTid].helpLinearizeTid
       if (ps[ownTid].stateEnqueue) {
         if (ps[ownTid].isNowFullOrEmpty) {
           assert(11120, MAXIMUM_CAPACITY == (cntEnqueued - cntDequeued))
@@ -661,14 +661,14 @@ div.trail {
       else ps[ownTid].nextStep = "help_finish_read_element_high"
     } else {
       casFailedMessage = "Element (low) CAS failed"
-      ps[ownTid].elementLowPhase             = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowPhase
-      ps[ownTid].elementLowEnqueue           = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowEnqueue
-      ps[ownTid].elementLowFullEmpty         = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullEmpty
-      ps[ownTid].elementLowFullEmptyFinished = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullEmptyFinished
-      ps[ownTid].elementLowRound             = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowRound
-      ps[ownTid].elementLowDirty             = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowDirty
-      ps[ownTid].elementLowTid               = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowTid
-      if (ps[ownTid].elementLowFullEmpty) {
+      ps[ownTid].elementLowPhase               = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowPhase
+      ps[ownTid].elementLowEnqueue             = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowEnqueue
+      ps[ownTid].elementLowFullOrEmpty         = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullOrEmpty
+      ps[ownTid].elementLowFullOrEmptyFinished = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullOrEmptyFinished
+      ps[ownTid].elementLowRound               = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowRound
+      ps[ownTid].elementLowDirty               = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowDirty
+      ps[ownTid].elementLowTid                 = rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowTid
+      if (ps[ownTid].elementLowFullOrEmpty) {
         if (ps[ownTid].elementLowEnqueue) assert(11160, (ps[ownTid].effectiveRound <= (1 + ps[ownTid].elementLowRound)) && ps[ownTid].elementLowDirty)
         else assert(11165, (ps[ownTid].effectiveRound <= (1 + ps[ownTid].elementLowRound)) || (false == ps[ownTid].elementLowDirty))
       } else {
@@ -676,11 +676,11 @@ div.trail {
         else if ((false == ps[ownTid].stateEnqueue) && ps[ownTid].isNowFullOrEmpty) assert(11175, (ps[ownTid].effectiveRound <= ps[ownTid].elementLowRound) && ps[ownTid].elementLowDirty)
         else assert(11180, (ps[ownTid].effectiveRound <= ps[ownTid].elementLowRound) && ps[ownTid].elementLowDirty)
       }
-      if (ps[ownTid].elementLowFullEmpty && (false == ps[ownTid].elementLowFullEmptyFinished)) {
+      if (ps[ownTid].elementLowFullOrEmpty && (false == ps[ownTid].elementLowFullOrEmptyFinished)) {
         if (ps[ownTid].statePhase != ps[ownTid].elementLowPhase) ps[ownTid].nextStep = "help_full_empty_re_read_state"
         else ps[ownTid].nextStep = "help_full_empty_cas_state"
         return
-      } else if (ps[ownTid].elementLowFullEmpty && ps[ownTid].elementLowFullEmptyFinished) {
+      } else if (ps[ownTid].elementLowFullOrEmpty && ps[ownTid].elementLowFullOrEmptyFinished) {
         assert(11185, (false == state[ps[ownTid].elementLowTid].pending) || (ps[ownTid].elementLowPhase < state[ps[ownTid].elementLowTid].phase))
         ps[ownTid].nextStep = "read_helpee_state"
         return
@@ -1095,16 +1095,16 @@ div.trail {
   }
 
   atomicSteps["help_full_empty_cas_element_low"] = function (ownTid) {
-    assert(12500, true == ps[ownTid].elementLowFullEmpty)
-    if ((ps[ownTid].elementLowPhase             == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowPhase)
-     && (ps[ownTid].elementLowEnqueue           == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowEnqueue)
-     && (ps[ownTid].elementLowFullEmpty         == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullEmpty)
-     && (ps[ownTid].elementLowFullEmptyFinished == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullEmptyFinished)
-     && (ps[ownTid].elementLowRound             == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowRound)
-     && (ps[ownTid].elementLowDirty             == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowDirty)
-     && (ps[ownTid].elementLowTid               == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowTid)) {
+    assert(12500, true == ps[ownTid].elementLowFullOrEmpty)
+    if ((ps[ownTid].elementLowPhase               == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowPhase)
+     && (ps[ownTid].elementLowEnqueue             == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowEnqueue)
+     && (ps[ownTid].elementLowFullOrEmpty         == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullOrEmpty)
+     && (ps[ownTid].elementLowFullOrEmptyFinished == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullOrEmptyFinished)
+     && (ps[ownTid].elementLowRound               == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowRound)
+     && (ps[ownTid].elementLowDirty               == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowDirty)
+     && (ps[ownTid].elementLowTid                 == rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowTid)) {
       casSucceededMessage = "Element (low) CAS succeeded"
-      rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullEmptyFinished = true
+      rings[ps[ownTid].effectiveRix][ps[ownTid].effectiveIx].lowFullOrEmptyFinished = true
       //---
       draw_element(ps[ownTid].effectiveRix, ps[ownTid].effectiveIx)
       //---
@@ -1140,8 +1140,8 @@ div.trail {
       rings[rix][tmpIx].highDivertToRix = 0
       rings[rix][tmpIx].lowPhase = 0
       rings[rix][tmpIx].lowEnqueue = false
-      rings[rix][tmpIx].lowFullEmpty = false
-      rings[rix][tmpIx].lowFullEmptyFinished = false
+      rings[rix][tmpIx].lowFullOrEmpty = false
+      rings[rix][tmpIx].lowFullOrEmptyFinished = false
       rings[rix][tmpIx].lowRound = 0
       rings[rix][tmpIx].lowDirty = false
       rings[rix][tmpIx].lowTid = 0
@@ -1187,8 +1187,8 @@ div.trail {
     }
     if (ps[tid].hasOwnProperty("elementLowTid")) {
       html += "elementLow = (" + ps[tid].elementLowTid + "," + ps[tid].elementLowDirty + ","
-                               + ps[tid].elementLowRound + "," + ps[tid].elementLowFullEmptyFinished + ","
-                               + ps[tid].elementLowFullEmpty + "," + ps[tid].elementLowEnqueue + ","
+                               + ps[tid].elementLowRound + "," + ps[tid].elementLowFullOrEmptyFinished + ","
+                               + ps[tid].elementLowFullOrEmpty + "," + ps[tid].elementLowEnqueue + ","
                                + ps[tid].elementLowPhase + ")<br>"
     }
     if (ps[tid].hasOwnProperty("elementHighDivertToRix")) {
@@ -1264,8 +1264,8 @@ div.trail {
       }
       if (ps[tid].hasOwnProperty("elementLowTid")) {
         trail += "elementLow = (" + ps[tid].elementLowTid + "," + ps[tid].elementLowDirty + ","
-                                  + ps[tid].elementLowRound + "," + ps[tid].elementLowFullEmptyFinished + ","
-                                  + ps[tid].elementLowFullEmpty + "," + ps[tid].elementLowEnqueue + ","
+                                  + ps[tid].elementLowRound + "," + ps[tid].elementLowFullOrEmptyFinished + ","
+                                  + ps[tid].elementLowFullOrEmpty + "," + ps[tid].elementLowEnqueue + ","
                                   + ps[tid].elementLowPhase + ") "
       }
       if (ps[tid].hasOwnProperty("elementHighDivertToRix")) {
