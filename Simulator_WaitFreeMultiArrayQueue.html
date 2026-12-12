@@ -907,6 +907,7 @@ div.trail {
     if ((0 == ps[ownTid].elementHighDivertToRix) || ("undefined" !== typeof rings[ps[ownTid].elementHighDivertToRix])) {
       ps[ownTid].nextStep = "help_finish_cas_effective_position"
     } else {
+      assert(11900, true == ps[ownTid].elementLowEnqueue)
       ps[ownTid].nextStep = "help_finish_extension_part_1"
     }
   }
